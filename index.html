@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>COMSATS NAT prep pack</title>
-<meta name="claude:search" content="A prep pack for the NTS NAT test used for COMSATS undergraduate admission, covering the Data Analytics (NAT-ICS) and BBA (NAT-ICOM) papers. It has two full 90-question mock papers to take in practice or timed exam mode, with answers, explanations and section scores, plus the test pattern, syllabus checklist and a four-week study plan. Clean white exam-sheet look with a deep teal accent.">
+<meta name="claude:search" content="A prep pack for the NTS NAT test used for COMSATS undergraduate admission, covering the Data Analytics (NAT-ICS) and BBA (NAT-ICOM) papers. It has a bank of 600 MCQs: five full 90-question sets per paper plus a random mix, with shuffled questions and options, practice or timed exam mode, answers, explanations and section scores, plus the test pattern, syllabus checklist and a four-week study plan. Clean white exam-sheet look with a deep teal accent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -56,6 +56,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offse
 #why{background:var(--soft);border-radius:8px;padding:12px 14px;margin:8px 0 0;max-width:none}
 .nav{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 .btn{border:1px solid var(--rule);background:none;border-radius:8px;padding:10px 18px;min-height:44px}
+.pick{display:inline-flex;align-items:center;gap:8px}
+select{font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:9px 12px;min-height:44px}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--teal)}
 .btn.main{background:var(--teal);color:var(--bg);border-color:var(--teal)}
 .btn:disabled{opacity:.4;cursor:default}
 .pal h3{font-size:14px;font-weight:600;color:var(--mute);margin:12px 0 6px}
@@ -99,6 +103,7 @@ footer{border-top:1px solid var(--rule)}
 <div><b>120 min</b><span>most sources; some list 180</span></div>
 <div><b>0</b><span>negative marking: answer everything</span></div>
 <div><b>50%</b><span>NAT weight in merit at CUI Sialkot; varies by campus</span></div>
+<div><b>600</b><span>practice MCQs here: 5 sets per paper + random mix</span></div>
 </div>
 </div>
 </header>
@@ -110,7 +115,9 @@ footer{border-top:1px solid var(--rule)}
 <div class="wrap">
 <div class="bar">
 <div class="seg" role="group" aria-label="Paper"><button data-p="ics" id="p-ics">Data Analytics · NAT-ICS</button><button data-p="icom" id="p-icom">BBA · NAT-ICOM</button></div>
+<label class="pick" for="set">Paper set <select id="set"><option value="1">Set 1</option><option value="2">Set 2</option><option value="3">Set 3</option><option value="4">Set 4</option><option value="5">Set 5</option><option value="mix">Random mix</option></select></label>
 <div class="seg" role="group" aria-label="Mode"><button data-m="practice" id="m-practice">Practice</button><button data-m="exam" id="m-exam">Timed exam</button></div>
+<label class="chk" for="shuf"><input type="checkbox" id="shuf" checked> Shuffle</label>
 <span class="grow"></span>
 <span id="timer" aria-live="off"></span>
 </div>
@@ -125,7 +132,7 @@ footer{border-top:1px solid var(--rule)}
 <button class="btn main" id="next">Next</button>
 <span class="grow"></span>
 <button class="btn" id="submit">Finish &amp; score</button>
-<button class="btn" id="reset">Restart</button>
+<button class="btn" id="reset">New attempt</button>
 </div>
 </div>
 <div class="card pal">
@@ -134,7 +141,7 @@ footer{border-top:1px solid var(--rule)}
 </div>
 </div>
 <div id="res" class="card" hidden></div>
-<p class="note" style="margin-top:14px">Original model papers written in the NAT pattern, not leaked NTS papers. Practice mode shows the answer as you go; timed exam hides answers until you finish. Keys 1–4 pick an option, arrow keys move.</p>
+<p class="note" style="margin-top:14px">Original model papers written in the NAT pattern, not leaked NTS papers. Each paper has five fixed sets; Random mix draws a fresh 90 from all 600 MCQs every attempt (20 English, 20 Analytical, 20 Quant, 30 subject). Shuffle reorders questions within each section and the A–D options on every new attempt. Changing the set or shuffle starts a new attempt. Practice mode shows the answer as you go; timed exam hides answers until you finish. Keys 1–4 pick an option, arrow keys move.</p>
 </div>
 </section>
 
@@ -204,147 +211,19 @@ footer{border-top:1px solid var(--rule)}
 </div>
 </footer>
 
+<script>window.BANK={}</script>
+<script src="q/eng.js"></script>
+<script src="q/ana.js"></script>
+<script src="q/qnt.js"></script>
+<script src="q/phy.js"></script>
+<script src="q/cs.js"></script>
+<script src="q/mth.js"></script>
+<script src="q/acc.js"></script>
+<script src="q/com.js"></script>
+<script src="q/eco.js"></script>
 <script>
 {
-const Q={
-eng:[
-["Choose the synonym of ABUNDANT.",["Scarce","Plentiful","Tiny","Rare"],1,"Abundant means existing in large quantities: plentiful."],
-["Choose the synonym of CANDID.",["Frank","Secretive","Clever","Cruel"],0,"Candid means open and honest: frank."],
-["Choose the antonym of OBSCURE.",["Clear","Vague","Hidden","Dim"],0,"Obscure means unclear or hidden; the opposite is clear."],
-["Choose the antonym of FRUGAL.",["Thrifty","Wasteful","Careful","Modest"],1,"Frugal means sparing with money; the opposite is wasteful."],
-["BOOK : LIBRARY :: PAINTING : ?",["Artist","Gallery","Canvas","Frame"],1,"Books are kept and displayed in a library; paintings in a gallery."],
-["DOCTOR : HOSPITAL :: TEACHER : ?",["School","Student","Book","Lesson"],0,"Relationship is person : place of work."],
-["Despite his ______ efforts, he failed the test.",["half-hearted","strenuous","lazy","careless"],1,"\"Despite\" signals contrast: great effort, yet failure. Strenuous = very great effort."],
-["She has been living in Lahore ______ 2019.",["for","since","from","by"],1,"Use \"since\" with a point in time in the present perfect continuous."],
-["Find the error: \"Neither of the boys (A) / have finished (B) / their homework (C) / No error (D)\".",["A","B","C","D"],1,"\"Neither\" is singular, so it should be \"has finished\"."],
-["He is senior ______ me in the office.",["than","to","from","of"],1,"Senior, junior, superior and inferior take \"to\", not \"than\"."],
-["The idiom \"to call it a day\" means:",["To stop working","To start a new day","To name a day","To waste time"],0,"To call it a day is to stop what you're doing, usually work."],
-["Choose the correct spelling.",["Accommodate","Acommodate","Accomodate","Acomodate"],0,"Accommodate has double c and double m."],
-["The train arrived ______ the station on time.",["at","in","on","to"],0,"\"Arrive at\" is used for a specific point such as a station."],
-["Change to passive: \"They are building a bridge.\"",["A bridge is built by them.","A bridge is being built by them.","A bridge was being built by them.","A bridge has been built by them."],1,"Present continuous passive = is/are + being + past participle."],
-["Choose the antonym of OPTIMISTIC.",["Hopeful","Pessimistic","Cheerful","Confident"],1,"Optimistic expects the best; pessimistic expects the worst."],
-["Choose the synonym of DILIGENT.",["Hardworking","Lazy","Careless","Slow"],0,"Diligent means careful and hardworking."],
-["If I ______ you, I would accept the offer.",["am","was","were","be"],2,"Hypothetical second conditional uses \"were\" for all persons."],
-["PEN : WRITE :: KNIFE : ?",["Cut","Sharp","Kitchen","Steel"],0,"Relationship is tool : its function."],
-["Passage: \"Data is often called the new oil. Like oil, raw data has little value until it is refined: cleaned, organised and analysed. Firms that learn to refine data well can make faster and better decisions than their rivals.\"\n\nAccording to the passage, raw data becomes valuable only after it is:",["Sold","Refined","Collected","Stored"],1,"The passage says raw data has little value until it is refined."],
-["In the same passage, the word \"rivals\" most nearly means:",["Partners","Competitors","Customers","Employees"],1,"Rivals are the firms you compete with."]
-],
-ana:[
-["Find the next number: 2, 6, 12, 20, 30, ?",["40","42","44","36"],1,"Differences grow by 2: +4, +6, +8, +10, +12, so 30 + 12 = 42."],
-["Find the next number: 3, 9, 27, 81, ?",["162","243","324","108"],1,"Each term is multiplied by 3: 81 × 3 = 243."],
-["Find the next letter: A, C, F, J, O, ?",["S","T","U","V"],2,"Gaps are +2, +3, +4, +5, +6. O is 15th; 15 + 6 = 21 = U."],
-["Which is the odd one out?",["Apple","Mango","Potato","Banana"],2,"Potato is a vegetable; the rest are fruits."],
-["If CAT = 24 (C=3, A=1, T=20), then DOG = ?",["24","26","25","27"],1,"D=4, O=15, G=7; 4 + 15 + 7 = 26."],
-["If PEN is written as QFO, how is INK written?",["JOL","HMJ","JNL","KOL"],0,"Each letter moves one forward: I→J, N→O, K→L."],
-["Ali walks 5 km north, turns right and walks 3 km, then turns right and walks 5 km. Where is he from the start?",["3 km East","3 km West","5 km North","8 km East"],0,"North 5, east 3, south 5: he ends 3 km east of the start."],
-["A is B's sister. C is B's mother. D is C's father. How is A related to D?",["Granddaughter","Daughter","Grandmother","Niece"],0,"A is C's daughter, and C is D's child, so A is D's granddaughter."],
-["Statements: All managers are graduates. Some graduates are analysts.\nConclusions: I. Some managers are analysts. II. All analysts are graduates.",["Only I follows","Only II follows","Both follow","Neither follows"],3,"The analysts who are graduates need not be managers, and nothing says all analysts are graduates."],
-["In a row of 40 students, Sara is 12th from the left. What is her position from the right?",["28th","29th","30th","27th"],1,"Position from right = 40 − 12 + 1 = 29."],
-["Five friends P, Q, R, S and T sit in a row facing north. S is in the middle. R is at the right end. T sits next to R. Q is to the immediate right of P. Who is at the left end?",["P","Q","T","S"],0,"S is 3rd, R 5th, T 4th. P and Q must take 1st and 2nd with Q right of P: P Q S T R."],
-["In the same arrangement, who sits between Q and T?",["S","P","R","No one"],0,"Order is P Q S T R, so S sits between Q and T."],
-["What is the angle between the hour and minute hands at 3:30?",["75°","90°","60°","85°"],0,"Angle = |30H − 5.5M| = |90 − 165| = 75°."],
-["If today is Monday, what day will it be after 61 days?",["Friday","Saturday","Sunday","Thursday"],1,"61 = 8 weeks + 5 days; Monday + 5 = Saturday."],
-["Find the next number: 1, 4, 9, 16, 25, ?",["30","35","36","49"],2,"Squares of 1 to 5; next is 6² = 36."],
-["3 : 27 :: 4 : ?",["16","48","64","81"],2,"27 is 3³, so the answer is 4³ = 64."],
-["Which number is the odd one out?",["11","17","21","23"],2,"21 = 3 × 7 is not prime; the others are prime."],
-["All roses are flowers. Some flowers fade quickly. Which conclusion is certain?",["All roses fade quickly","Some roses fade quickly","No rose fades quickly","Cannot be determined"],3,"The flowers that fade quickly may or may not include roses."],
-["Find the next letter: Z, X, V, T, ?",["S","R","Q","P"],1,"Letters go back by 2: T − 2 = R."],
-["Statement: \"Take the metro to save time.\" Which assumption is implied?",["The metro is cheap","The metro is faster than other options","People dislike cars","The metro is new"],1,"Advising the metro \"to save time\" assumes it is quicker than alternatives."]
-],
-qnt:[
-["What is 15% of 240?",["30","32","36","40"],2,"0.15 × 240 = 36."],
-["Find the average of 12, 15, 18, 21 and 24.",["17","18","19","20"],1,"Sum 90 ÷ 5 = 18."],
-["Rs 600 is divided in the ratio 2 : 3. What is the larger share?",["240","300","360","400"],2,"3/5 × 600 = 360."],
-["A price rises from Rs 80 to Rs 100. What is the percentage increase?",["20%","25%","30%","15%"],1,"Increase 20 ÷ original 80 = 25%."],
-["Find the simple interest on Rs 5,000 at 8% a year for 3 years.",["Rs 1,000","Rs 1,200","Rs 1,500","Rs 1,300"],1,"SI = P × R × T / 100 = 5000 × 8 × 3 / 100 = 1,200."],
-["Solve: 3x − 7 = 11",["4","5","6","7"],2,"3x = 18, so x = 6."],
-["A car covers 180 km in 3 hours. What is its speed in m/s?",["16.67","18","20","15"],0,"60 km/h × 5/18 = 16.67 m/s."],
-["A can finish a job in 10 days and B in 15 days. How long do they take together?",["5 days","6 days","8 days","12.5 days"],1,"1/10 + 1/15 = 1/6 of the job per day, so 6 days."],
-["Area of a circle with radius 7 cm (π = 22/7)?",["144 cm²","154 cm²","164 cm²","44 cm²"],1,"πr² = 22/7 × 49 = 154."],
-["An item bought for Rs 400 is sold for Rs 460. Profit percentage?",["12%","15%","18%","60%"],1,"Profit 60 ÷ cost 400 = 15%."],
-["Find the median of 7, 3, 9, 5, 11, 1.",["5","6","7","9"],1,"Sorted: 1, 3, 5, 7, 9, 11. Middle two are 5 and 7; median = 6."],
-["Find the mode of 2, 4, 4, 5, 7, 4, 8, 5.",["4","5","7","2"],0,"4 appears three times, more than any other value."],
-["Two dice are thrown. Probability that the sum is 7?",["1/6","1/12","7/36","5/36"],0,"Six of 36 outcomes give 7: (1,6) (2,5) (3,4) (4,3) (5,2) (6,1)."],
-["Solve: x² − 5x + 6 = 0",["2 and 3","−2 and −3","1 and 6","−1 and 6"],0,"(x − 2)(x − 3) = 0."],
-["Marked price Rs 1,200 with a 25% discount. Selling price?",["Rs 850","Rs 900","Rs 950","Rs 1,000"],1,"1200 × 0.75 = 900."],
-["A father is 3 times as old as his son. In 10 years he will be twice as old. Son's present age?",["8","10","12","15"],1,"3s + 10 = 2(s + 10), so s = 10."],
-["In a class of 40, 30% of students like cricket most. How many is that?",["10","12","14","16"],1,"0.30 × 40 = 12."],
-["Boys to girls are 3 : 5 and there are 64 students. How many girls?",["24","36","40","48"],2,"5/8 × 64 = 40."],
-["Perimeter of a 12 m × 8 m rectangle?",["40 m","96 m","20 m","48 m"],0,"2 × (12 + 8) = 40."],
-["Rs 10,000 at 10% compound interest for 2 years becomes:",["Rs 12,000","Rs 12,100","Rs 12,200","Rs 11,000"],1,"10,000 × 1.1² = 12,100."]
-],
-phy:[
-["The SI unit of force is:",["Joule","Newton","Watt","Pascal"],1,"1 N = 1 kg·m/s²."],
-["The dimensions of velocity are:",["[LT⁻¹]","[LT⁻²]","[MLT⁻¹]","[ML²T⁻²]"],0,"Velocity = length ÷ time."],
-["Acceleration due to gravity near Earth's surface is about:",["9.8 m/s²","8.9 m/s²","98 m/s²","1.6 m/s²"],0,"g ≈ 9.8 m/s² (1.6 is the Moon's)."],
-["A 10 N force moves a body 5 m in its own direction. Work done?",["2 J","15 J","50 J","500 J"],2,"W = F × d = 10 × 5 = 50 J."],
-["A 2 A current flows through a 5 Ω resistor. Voltage across it?",["2.5 V","7 V","10 V","0.4 V"],2,"Ohm's law: V = IR = 2 × 5 = 10 V."],
-["Speed of light in vacuum is about:",["3 × 10⁶ m/s","3 × 10⁸ m/s","3 × 10¹⁰ m/s","3 × 10⁵ m/s"],1,"c ≈ 3 × 10⁸ m/s."],
-["The unit of power is:",["Joule","Watt","Newton","Volt"],1,"1 W = 1 J/s."],
-["Kinetic energy of a 2 kg mass moving at 3 m/s?",["6 J","9 J","18 J","3 J"],1,"KE = ½mv² = ½ × 2 × 9 = 9 J."],
-["A wave has frequency 50 Hz. Its time period is:",["0.2 s","0.02 s","0.05 s","50 s"],1,"T = 1/f = 1/50 = 0.02 s."],
-["Which is a vector quantity?",["Speed","Mass","Displacement","Energy"],2,"Displacement has both size and direction."]
-],
-cs:[
-["Decimal 10 in binary is:",["1010","1100","1001","0110"],0,"8 + 2 = 10, so 1010."],
-["1 byte equals:",["4 bits","8 bits","16 bits","1024 bits"],1,"A byte is 8 bits."],
-["CPU stands for:",["Central Processing Unit","Computer Program Unit","Central Program Utility","Control Processing Unit"],0,"The CPU executes instructions."],
-["Which memory loses its contents when power is off?",["ROM","RAM","Hard disk","Flash drive"],1,"RAM is volatile."],
-["Which is an input device?",["Monitor","Printer","Scanner","Speaker"],2,"A scanner sends data into the computer."],
-["Cells A1 to A4 hold 4, 8, 6, 2. What does =AVERAGE(A1:A4) return?",["4","5","6","20"],1,"(4 + 8 + 6 + 2) ÷ 4 = 5."],
-["SQL is mainly used to:",["Design graphics","Query databases","Write operating systems","Browse the web"],1,"SQL = Structured Query Language for relational databases."],
-["Hexadecimal F equals decimal:",["14","15","16","10"],1,"Hex digits run 0–9 then A–F = 10–15."],
-["Which logic gate outputs 1 only when all inputs are 1?",["OR","AND","NOT","XOR"],1,"AND is true only when every input is true."],
-["Which of these is not an operating system?",["Windows","Linux","macOS","MS Excel"],3,"Excel is spreadsheet software that runs on an OS."]
-],
-mth:[
-["d/dx (x³) =",["x²","3x²","3x","x⁴/4"],1,"Power rule: n·xⁿ⁻¹."],
-["∫ 2x dx =",["2","x² + C","2x² + C","x + C"],1,"The antiderivative of 2x is x²."],
-["sin 30° =",["1","√3/2","1/2","1/√2"],2,"Standard value: sin 30° = 1/2."],
-["If f(x) = 2x + 3, then f(4) =",["8","11","10","14"],1,"2 × 4 + 3 = 11."],
-["Slope of the line through (1, 2) and (3, 8)?",["2","3","4","6"],1,"(8 − 2) ÷ (3 − 1) = 3."],
-["log₁₀ 1000 =",["2","3","4","10"],1,"10³ = 1000."],
-["Sum of the first 10 natural numbers?",["45","50","55","100"],2,"n(n + 1)/2 = 10 × 11 / 2 = 55."],
-["Determinant of the matrix [2 3; 1 4]?",["5","11","8","−5"],0,"2 × 4 − 3 × 1 = 5."],
-["⁵C₂ =",["10","20","5","25"],0,"5! / (2! × 3!) = 10."],
-["lim (x→2) (x² − 4)/(x − 2) =",["0","2","4","Undefined"],2,"Factor: (x − 2)(x + 2)/(x − 2) = x + 2 → 4."]
-],
-acc:[
-["The accounting equation is:",["Assets = Liabilities + Owner's equity","Assets = Liabilities − Equity","Equity = Assets + Liabilities","Liabilities = Assets + Equity"],0,"Everything a business owns is financed by creditors or owners."],
-["Rent paid in cash is recorded as:",["Dr Cash, Cr Rent","Dr Rent expense, Cr Cash","Dr Rent expense, Cr Capital","Dr Capital, Cr Cash"],1,"Expenses are debited; cash going out is credited."],
-["Depreciation is:",["A rise in asset value","Spreading a fixed asset's cost over its useful life","Cash paid for an asset","A current liability"],1,"It allocates cost to the periods that use the asset."],
-["A trial balance is prepared to:",["Find net profit","Check the arithmetic accuracy of the ledger","Calculate tax","Record cash sales"],1,"Total debits should equal total credits."],
-["Machine cost Rs 50,000, scrap value Rs 5,000, life 5 years. Straight-line depreciation per year?",["Rs 10,000","Rs 9,000","Rs 11,000","Rs 5,000"],1,"(50,000 − 5,000) ÷ 5 = 9,000."],
-["Which is a current asset?",["Building","Machinery","Inventory","Goodwill"],2,"Inventory is expected to turn into cash within a year."],
-["The owner brings Rs 100,000 cash into the business. Entry?",["Dr Capital, Cr Cash","Dr Cash, Cr Capital","Dr Cash, Cr Sales","Dr Drawings, Cr Cash"],1,"Cash increases (debit); owner's capital increases (credit)."],
-["Gross profit equals:",["Net sales − Cost of goods sold","Net sales − All expenses","Revenue + Expenses","Net profit + Tax"],0,"Gross profit comes before operating expenses."],
-["Opening stock 10,000, purchases 40,000, closing stock 8,000. Cost of goods sold?",["Rs 58,000","Rs 42,000","Rs 38,000","Rs 50,000"],1,"10,000 + 40,000 − 8,000 = 42,000."],
-["Drawings by the owner reduce:",["Liabilities","Owner's capital","Expenses","Revenue"],1,"Drawings are subtracted from capital."]
-],
-com:[
-["A business owned and controlled by one person is a:",["Partnership","Sole proprietorship","Company","Cooperative"],1,"One owner with unlimited liability."],
-["Partnerships in Pakistan are governed by the:",["Companies Act 2017","Partnership Act 1932","Contract Act 1872","Sale of Goods Act 1930"],1,"The Partnership Act 1932 still applies."],
-["Shareholders' liability in a company limited by shares is:",["Unlimited","Limited to the unpaid amount on their shares","Shared equally","Decided by the court"],1,"That is what \"limited\" refers to."],
-["The primary function of a commercial bank is:",["Issuing currency","Accepting deposits and advancing loans","Setting interest rates","Collecting taxes"],1,"Issuing currency and setting policy rates are central-bank roles."],
-["A bill of exchange is a:",["Receipt","Negotiable instrument","Invoice","Share certificate"],1,"It can be transferred by endorsement and delivery."],
-["A wholesaler usually buys from:",["Consumers","Retailers","Manufacturers","Other wholesalers only"],2,"Wholesalers buy in bulk from producers and sell to retailers."],
-["In insurance, both parties must disclose all material facts. This principle is:",["Indemnity","Utmost good faith","Subrogation","Contribution"],1,"Also called uberrimae fidei."],
-["The central bank of Pakistan is the:",["National Bank of Pakistan","State Bank of Pakistan","Habib Bank","Bank of Punjab"],1,"SBP was set up in 1948."],
-["Advertising is part of which element of the marketing mix?",["Product","Price","Place","Promotion"],3,"Promotion covers advertising, sales promotion and PR."],
-["A crossed cheque can only be:",["Cashed over the counter","Deposited into a bank account","Used abroad","Paid to the bearer in cash"],1,"Crossing directs payment through a bank account."]
-],
-eco:[
-["The law of demand says that, other things equal, when price rises:",["Quantity demanded rises","Quantity demanded falls","Supply falls","Demand stays the same"],1,"Price and quantity demanded move in opposite directions."],
-["The basic economic problem is:",["Inflation","Scarcity","Unemployment","Taxation"],1,"Unlimited wants, limited resources."],
-["GDP stands for:",["Gross Domestic Product","General Domestic Price","Gross Demand Product","Government Debt Position"],0,"The value of all final goods and services produced in a country."],
-["Inflation is:",["A fall in the price level","A sustained rise in the general price level","A rise in one product's price","A rise in output"],1,"It reduces the purchasing power of money."],
-["Price rises 10% and quantity demanded falls 20%. Price elasticity of demand is:",["0.5","1","2","20"],2,"20% ÷ 10% = 2, so demand is elastic."],
-["Opportunity cost is:",["The money price of a good","The value of the next best alternative given up","Total cost of production","A sunk cost"],1,"What you give up to make a choice."],
-["A market with a single seller is a:",["Monopoly","Oligopoly","Perfect competition","Monopsony"],0,"Monopsony is a single buyer."],
-["Firms in perfect competition are:",["Price makers","Price takers","Monopolists","Price leaders"],1,"Each firm is too small to affect the market price."],
-["Fiscal policy deals with:",["Interest rates","Government spending and taxation","Exchange rates only","Money printing only"],1,"Interest rates and money supply are monetary policy."],
-["Demand rises while supply stays the same. The equilibrium price:",["Falls","Rises","Stays the same","Becomes zero"],1,"Demand shifts right along an unchanged supply curve."]
-]};
+const Q=window.BANK;
 const P={ics:{s:[["English","eng"],["Analytical","ana"],["Quantitative","qnt"],["Physics","phy"],["Computer science","cs"],["Mathematics","mth"]]},
 icom:{s:[["English","eng"],["Analytical","ana"],["Quantitative","qnt"],["Accounting","acc"],["Commerce","com"],["Economics","eco"]]}};
 const SYL=[["English · 20",["Synonyms and antonyms","Analogies","Sentence completion","Error spotting: agreement, tenses, prepositions","Idioms and spelling","Active/passive and direct/indirect","Short reading comprehension"]],
@@ -355,49 +234,69 @@ const SYL=[["English · 20",["Synonyms and antonyms","Analogies","Sentence compl
 document.getElementById('syl').innerHTML=SYL.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
 const $=id=>document.getElementById(id);
-const L=k=>P[k].s.flatMap(([n,key])=>Q[key].map(q=>({n,q})));
-const MIN=120;
-let st={p:'ics',m:'practice',i:0,a:{ics:{},icom:{}},d:{ics:false,icom:false},e:{ics:0,icom:0}};
+const MIN=120,per=k=>({eng:20,ana:20,qnt:20})[k]||10;
+const NAME={};for(const k in P)P[k].s.forEach(([n,key])=>NAME[key]=n);
+const fresh=()=>({l:[],a:{},d:false,e:0});
+let st={v:2,p:'ics',m:'practice',sh:true,i:0,set:{ics:'1',icom:'1'},x:{ics:fresh(),icom:fresh()}};
 let arm=false;
+const rnd=n=>Math.floor(Math.random()*n);
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-
+function build(p){
+const set=st.set[p],l=[];
+for(const [,k] of P[p].s){
+const c=per(k),pool=Q[k];
+const src=set==='mix'?pool.map((_,i)=>i):Array.from({length:c},(_,j)=>(+set-1)*c+j);
+let g=[];for(const i of src){if(g.length&&/^(In the same|For the same|The same)\b/.test(pool[i][0]))g[g.length-1].push(i);else g.push([i])}
+if(set==='mix'){let left=c;g=mix(g).filter(x=>x.length<=left&&(left-=x.length,true))}
+else if(st.sh)g=mix(g);
+const ids=g.flat();
+for(const i of ids){const q=pool[i];l.push([k,i,st.sh&&!/^Find the error/.test(q[0])?mix([0,1,2,3]):[0,1,2,3]])}
+}
+st.x[p]={l,a:{},d:false,e:0};st.i=0;arm=false;
+}
+const qa=it=>Q[it[0]][it[1]];
 function draw(){
-const p=st.p,list=L(p),a=st.a[p],done=st.d[p],it=list[st.i],[txt,opts,ans,why]=it.q,ch=a[st.i];
-const reveal=done||(st.m==='practice'&&ch!=null);
+const p=st.p;
+if(!st.x[p].l.length)build(p);
+const x=st.x[p];
+const list=x.l,a=x.a,done=x.d,it=list[st.i],[txt,opts,ans,why]=qa(it),perm=it[2],ch=a[st.i];
+const reveal=done||(st.m==='practice'&&ch!=null),L=o=>'ABCD'[perm.indexOf(o)];
 ['ics','icom'].forEach(k=>$('p-'+k).classList.toggle('on',k===p));
 ['practice','exam'].forEach(k=>$('m-'+k).classList.toggle('on',k===st.m));
-$('qsec').textContent=it.n;
-$('qnum').textContent=`Question ${st.i+1} of ${list.length}`;
+$('set').value=st.set[p];$('shuf').checked=st.sh;
+$('qsec').textContent=NAME[it[0]];
+$('qnum').textContent=`${st.set[p]==='mix'?'Random mix':'Set '+st.set[p]} · Question ${st.i+1} of ${list.length}`;
 $('qtext').textContent=txt;
-$('opts').innerHTML=opts.map((o,j)=>{let c='';if(reveal){if(j===ans)c='ok';else if(j===ch)c='bad'}else if(j===ch)c='sel';return `<button class="opt ${c}" data-j="${j}"><b>${'ABCD'[j]}</b><span>${o}</span></button>`}).join('');
+$('opts').innerHTML=perm.map((o,j)=>{let c='';if(reveal){if(o===ans)c='ok';else if(o===ch)c='bad'}else if(o===ch)c='sel';return `<button class="opt ${c}" data-j="${o}"><b>${'ABCD'[j]}</b><span>${opts[o]}</span></button>`}).join('');
 $('why').hidden=!reveal;
-$('why').innerHTML=reveal?`<strong>${ch===ans?'Correct.':ch==null?'Not answered. Answer: '+'ABCD'[ans]+'.':'Answer: '+'ABCD'[ans]+'.'}</strong> ${why}`:'';
+$('why').innerHTML=reveal?`<strong>${ch===ans?'Correct.':(ch==null?'Not answered. ':'')+'Answer: '+L(ans)+'.'}</strong> ${why}`:'';
 $('prev').disabled=st.i===0;$('next').disabled=st.i===list.length-1;
 let off=0;
-$('pal').innerHTML=P[p].s.map(([n,key])=>{const s=off;off+=Q[key].length;return `<h3>${n}</h3><div class="grid">${Q[key].map((q,j)=>{const k=s+j,v=a[k];let c=k===st.i?'cur ':'';if(v!=null)c+=(done||st.m==='practice')?(v===q[2]?'ok':'bad'):'sel';return `<button class="pb ${c}" data-k="${k}" aria-label="Question ${k+1}">${k+1}</button>`}).join('')}</div>`}).join('');
+$('pal').innerHTML=P[p].s.map(([n,k])=>{const s=off,c=per(k);off+=c;return `<h3>${n}</h3><div class="grid">${list.slice(s,s+c).map((t,j)=>{const g=s+j,v=a[g];let cl=g===st.i?'cur ':'';if(v!=null)cl+=(done||st.m==='practice')?(v===qa(t)[2]?'ok':'bad'):'sel';return `<button class="pb ${cl}" data-k="${g}" aria-label="Question ${g+1}">${g+1}</button>`}).join('')}</div>`}).join('');
 const n=Object.keys(a).length;
 $('leg').textContent=`${n} of ${list.length} answered`+(done?' · finished':'');
 $('submit').textContent=arm?'Tap again to submit':'Finish & score';
 $('submit').disabled=done;
 if(done){
 let off2=0,tot=0;
-const rows=P[p].s.map(([nm,key])=>{const s=off2;off2+=Q[key].length;const c=Q[key].filter((q,j)=>a[s+j]===q[2]).length;tot+=c;return [nm,c,Q[key].length]});
+const rows=P[p].s.map(([nm,k])=>{const s=off2,c=per(k);off2+=c;const r=list.slice(s,s+c).filter((t,j)=>a[s+j]===qa(t)[2]).length;tot+=r;return [nm,r,c]});
 $('res').hidden=false;
-$('res').innerHTML=`<div class="score"><b>${tot}/${list.length}</b><span>${Math.round(tot/list.length*100)}% · click any number in the grid to review its explanation</span></div>`+rows.map(([nm,c,t])=>`<div class="row"><span>${nm}</span><div class="track"><i style="width:${c/t*100}%"></i></div><span>${c}/${t}</span></div>`).join('');
+$('res').innerHTML=`<div class="score"><b>${tot}/${list.length}</b><span>${Math.round(tot/list.length*100)}% · click any number in the grid to review its explanation, or start a new attempt</span></div>`+rows.map(([nm,c,t])=>`<div class="row"><span>${nm}</span><div class="track"><i style="width:${c/t*100}%"></i></div><span>${c}/${t}</span></div>`).join('');
 }else $('res').hidden=true;
 tick();
 }
 function tick(){
-const p=st.p,t=$('timer');
+const x=st.x[st.p],t=$('timer');
 if(st.m!=='exam'){t.textContent='';return}
-if(st.d[p]){t.textContent='Finished';return}
-if(!st.e[p]){t.textContent=MIN+':00 · starts at your first answer';return}
-const r=st.e[p]-Date.now();
-if(r<=0){st.d[p]=true;draw();return}
+if(x.d){t.textContent='Finished';return}
+if(!x.e){t.textContent=MIN+':00 · starts at your first answer';return}
+const r=x.e-Date.now();
+if(r<=0){x.d=true;draw();return}
 t.textContent=fmt(r)+' left';
 }
-function go(i){const n=L(st.p).length;st.i=Math.max(0,Math.min(n-1,i));arm=false;draw()}
-function pick(j){const p=st.p,a=st.a[p];if(st.d[p]||(st.m==='practice'&&a[st.i]!=null))return;a[st.i]=j;if(st.m==='exam'&&!st.e[p])st.e[p]=Date.now()+MIN*60000;arm=false;draw()}
+function go(i){st.i=Math.max(0,Math.min(st.x[st.p].l.length-1,i));arm=false;draw()}
+function pick(o){const x=st.x[st.p];if(x.d||(st.m==='practice'&&x.a[st.i]!=null))return;x.a[st.i]=o;if(st.m==='exam'&&!x.e)x.e=Date.now()+MIN*60000;arm=false;draw()}
 document.addEventListener('click',e=>{
 const b=e.target.closest('button');if(!b)return;
 if(b.dataset.j!=null)pick(+b.dataset.j);
@@ -406,17 +305,19 @@ else if(b.dataset.p){st.p=b.dataset.p;st.i=0;arm=false;draw()}
 else if(b.dataset.m){st.m=b.dataset.m;arm=false;draw()}
 else if(b.id==='prev')go(st.i-1);
 else if(b.id==='next')go(st.i+1);
-else if(b.id==='submit'){if(arm){st.d[st.p]=true;arm=false;draw();$('res').scrollIntoView({block:'nearest'})}else{arm=true;draw()}}
-else if(b.id==='reset'){st.a[st.p]={};st.d[st.p]=false;st.e[st.p]=0;st.i=0;arm=false;draw()}
+else if(b.id==='submit'){if(arm){st.x[st.p].d=true;arm=false;draw();$('res').scrollIntoView({block:'nearest'})}else{arm=true;draw()}}
+else if(b.id==='reset'){build(st.p);draw()}
 });
+$('set').addEventListener('change',e=>{st.set[st.p]=e.target.value;build(st.p);draw()});
+$('shuf').addEventListener('change',e=>{st.sh=e.target.checked;build(st.p);draw()});
 document.addEventListener('keydown',e=>{
-if(e.target.closest('input,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;
+if(e.target.closest('input,textarea,select')||e.metaKey||e.ctrlKey||e.altKey)return;
 if(e.key==='ArrowRight')go(st.i+1);else if(e.key==='ArrowLeft')go(st.i-1);
-else if('1234'.includes(e.key)&&e.key.length===1)pick(+e.key-1);
+else if('1234'.includes(e.key)&&e.key.length===1){const it=st.x[st.p].l[st.i];pick(it[2][+e.key-1])}
 });
-addEventListener('claude:export',e=>e.detail.setRows('#tool',L(st.p).map((x,i)=>({'No.':String(i+1),Section:x.n,Question:x.q[0],A:x.q[1][0],B:x.q[1][1],C:x.q[1][2],D:x.q[1][3],Answer:'ABCD'[x.q[2]],Explanation:x.q[3]}))));
+addEventListener('claude:export',e=>e.detail.setRows('#tool',st.x[st.p].l.map((it,i)=>{const q=qa(it),r={'No.':String(i+1),Section:NAME[it[0]],Question:q[0]};it[2].forEach((o,j)=>r['ABCD'[j]]=q[1][o]);r.Answer='ABCD'[it[2].indexOf(q[2])];r.Explanation=q[3];return r})));
 window.claude?.hot?.snapshot(()=>st);
-function start(d){if(d&&d.a&&d.a.ics)st=Object.assign(st,d);draw();setInterval(tick,1000)}
+function start(d){if(d&&d.v===2)st=d;draw();setInterval(tick,1000)}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
