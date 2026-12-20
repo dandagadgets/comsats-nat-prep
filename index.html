@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>COMSATS NAT prep pack</title>
-<meta name="claude:search" content="A prep pack for the NTS NAT test used for COMSATS undergraduate admission, covering the Data Analytics (NAT-ICS) and BBA (NAT-ICOM) papers. It has a bank of 600 MCQs: five full 90-question sets per paper plus a random mix, with shuffled questions and options, practice or timed exam mode, answers, explanations and section scores, plus the test pattern, syllabus checklist and a four-week study plan. Clean white exam-sheet look with a deep teal accent.">
+<meta name="claude:search" content="A prep pack for the NTS NAT test used for COMSATS undergraduate admission, covering the BS Business Data Analytics (NAT-ICS) and BBA (NAT-ICOM) papers. It has a bank of 600 MCQs: five full 90-question sets per paper plus a random mix, with shuffled questions and options, practice or timed exam mode, answers, explanations and section scores, plus the test pattern, syllabus checklist and a four-week study plan. Clean white exam-sheet look with a deep teal accent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -24,8 +24,8 @@ a{color:var(--teal)}
 header.band{background:var(--tealbg);color:#fff;padding-bottom:28px}
 header p{color:#d6ecec;font-size:17px;margin-top:14px}
 header a{color:#fff}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:rgba(255,255,255,.22);margin-top:22px;border:1px solid rgba(255,255,255,.22)}
-.facts div{background:var(--tealbg);padding:12px 14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:22px;border:1px solid rgba(255,255,255,.22)}
+.facts div{padding:12px 14px;box-shadow:0 0 0 .5px rgba(255,255,255,.22)}
 .facts b{display:block;font-family:"Libre Caslon Text",Georgia,serif;font-size:28px;font-weight:400;line-height:1.1}
 .facts span{font-size:14px;color:#cfe6e6}
 nav.scroll{display:flex;gap:6px;white-space:nowrap;padding:10px max(5vw,16px);border-bottom:1px solid var(--rule);overflow-x:auto}
@@ -96,8 +96,8 @@ footer{border-top:1px solid var(--rule)}
 <body>
 <header class="band">
 <div class="wrap">
-<h1>COMSATS NAT prep: Data Analytics &amp; BBA</h1>
-<p>COMSATS admits undergraduates through the NTS National Aptitude Test (NAT). For Data Analytics / Data Science take <strong>NAT-ICS</strong> (or NAT-IE if your intermediate was pre-engineering). For BBA take <strong>NAT-ICOM</strong> (or the category matching your intermediate). Both papers share the same 60 general questions and differ only in the 30 subject questions.</p>
+<h1>COMSATS NAT prep: Business Data Analytics &amp; BBA</h1>
+<p>COMSATS admits undergraduates through the NTS National Aptitude Test (NAT). For BS Business Data Analytics, take the category that matches your intermediate: <strong>NAT-ICS</strong> after ICS, or <strong>NAT-ICOM</strong> after I.Com. For BBA take <strong>NAT-ICOM</strong> (or the category matching your intermediate). Both papers share the same 60 general questions and differ only in the 30 subject questions.</p>
 <div class="facts">
 <div><b>90</b><span>MCQs, 100 marks</span></div>
 <div><b>120 min</b><span>most sources; some list 180</span></div>
@@ -114,7 +114,7 @@ footer{border-top:1px solid var(--rule)}
 <section class="band" id="mock">
 <div class="wrap">
 <div class="bar">
-<div class="seg" role="group" aria-label="Paper"><button data-p="ics" id="p-ics">Data Analytics · NAT-ICS</button><button data-p="icom" id="p-icom">BBA · NAT-ICOM</button></div>
+<div class="seg" role="group" aria-label="Paper"><button data-p="ics" id="p-ics">Business Data Analytics · NAT-ICS</button><button data-p="icom" id="p-icom">BBA · NAT-ICOM</button></div>
 <label class="pick" for="set">Paper set <select id="set"><option value="1">Set 1</option><option value="2">Set 2</option><option value="3">Set 3</option><option value="4">Set 4</option><option value="5">Set 5</option><option value="mix">Random mix</option></select></label>
 <div class="seg" role="group" aria-label="Mode"><button data-m="practice" id="m-practice">Practice</button><button data-m="exam" id="m-exam">Timed exam</button></div>
 <label class="chk" for="shuf"><input type="checkbox" id="shuf" checked> Shuffle</label>
@@ -141,7 +141,7 @@ footer{border-top:1px solid var(--rule)}
 </div>
 </div>
 <div id="res" class="card" hidden></div>
-<p class="note" style="margin-top:14px">Original model papers written in the NAT pattern, not leaked NTS papers. Each paper has five fixed sets; Random mix draws a fresh 90 from all 600 MCQs every attempt (20 English, 20 Analytical, 20 Quant, 30 subject). Shuffle reorders questions within each section and the A–D options on every new attempt. Changing the set or shuffle starts a new attempt. Practice mode shows the answer as you go; timed exam hides answers until you finish. Keys 1–4 pick an option, arrow keys move.</p>
+<p class="note" style="margin-top:14px">Applying for Business Data Analytics after I.Com? Practise the NAT-ICOM paper. Original model papers written in the NAT pattern, not leaked NTS papers. Each paper has five fixed sets; Random mix draws a fresh 90 from all 600 MCQs every attempt (20 English, 20 Analytical, 20 Quant, 30 subject). Shuffle reorders questions within each section and the A–D options on every new attempt. Changing the set or shuffle starts a new attempt. Practice mode shows the answer as you go; timed exam hides answers until you finish. Keys 1–4 pick an option, arrow keys move.</p>
 </div>
 </section>
 
@@ -150,9 +150,9 @@ footer{border-top:1px solid var(--rule)}
 <h2>Same 60 general questions, 30 subject questions decide the paper</h2>
 <p>Question split reported for both categories (third-party sources agree on it; confirm on the NTS notice for your sitting).</p>
 <div class="cols">
-<div class="mix"><div class="lab"><strong>NAT-ICS</strong> · Data Analytics, Data Science, CS</div>
+<div class="mix"><div class="lab"><strong>NAT-ICS</strong> · Business Data Analytics (ICS students), Data Science, CS</div>
 <div class="strip"><div style="flex:20;background:#0b5d63">English 20</div><div style="flex:20;background:#13777e">Analytical 20</div><div style="flex:20;background:#2c8f8a">Quant 20</div><div style="flex:10;background:#c0475a">Phy 10</div><div style="flex:10;background:#a33a5e">CS 10</div><div style="flex:10;background:#86305f">Math 10</div></div></div>
-<div class="mix"><div class="lab"><strong>NAT-ICOM</strong> · BBA, Accounting &amp; Finance, Business</div>
+<div class="mix"><div class="lab"><strong>NAT-ICOM</strong> · BBA, Business Data Analytics (I.Com students), Accounting &amp; Finance</div>
 <div class="strip"><div style="flex:20;background:#0b5d63">English 20</div><div style="flex:20;background:#13777e">Analytical 20</div><div style="flex:20;background:#2c8f8a">Quant 20</div><div style="flex:10;background:#c0475a">Acc 10</div><div style="flex:10;background:#a33a5e">Com 10</div><div style="flex:10;background:#86305f">Eco 10</div></div></div>
 </div>
 <div class="cols">
@@ -205,7 +205,7 @@ footer{border-top:1px solid var(--rule)}
 <footer class="band alt" id="links">
 <div class="wrap">
 <h2>Check dates and rules at the source</h2>
-<p>Fall 2027 COMSATS admission dates weren't announced as of December 2026. The 2026 NAT sittings ran in June, July and August, so expect a similar window. Confirm the category, test dates, minimum score and merit formula for your campus before you register.</p>
+<p>For BS Business Data Analytics, one guide lists intermediate (any stream) with at least 50% marks plus NAT-ICS or NAT-ICOM; CUI Sialkot asks for at least 50% in the NAT. Fall 2027 COMSATS admission dates weren't announced as of December 2026. The 2026 NAT sittings ran in June, July and August, so expect a similar window. Confirm the category, test dates, minimum score and merit formula for your campus before you register.</p>
 <p><a href="https://www.nts.org.pk">nts.org.pk</a> · NAT registration and roll-number slips &nbsp;|&nbsp; <a href="https://admissions.comsats.edu.pk">admissions.comsats.edu.pk</a> · COMSATS admissions and merit criteria</p>
 <p class="note">Pattern and merit details come from third-party education sites (Maqsad, Pakadmissions, Parhlai, ilmkidunya), not official NTS documents.</p>
 </div>
